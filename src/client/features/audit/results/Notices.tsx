@@ -110,7 +110,7 @@ export function Notices({
           target="_blank"
           rel="noreferrer"
         >
-          OpenSEO-Audit crawler
+          Ranksmith-Audit crawler
         </a>
         .
       </Notice>,

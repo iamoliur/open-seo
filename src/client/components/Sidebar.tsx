@@ -151,6 +151,9 @@ export function Sidebar({
             className="o-brand o-brand-sm min-h-(--o-h-sm) px-2"
           >
             <Wordmark />
+            <span className="mt-0.5 block pl-0.5 text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+              by Unify
+            </span>
           </Link>
           {isMobile ? (
             <SheetClose
@@ -210,7 +213,7 @@ export function Sidebar({
 
 // Behind an Every App gateway, which owns sign-in, organizations, teams and
 // billing: the sidebar's first row links back to the gateway, and the footer
-// holds help and OpenSEO settings.
+// holds help and Ranksmith settings.
 const everyApp = isEveryAppClientAuthMode();
 
 /**

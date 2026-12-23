@@ -45,9 +45,9 @@ const credentialsSchema = (keyOnGateway: boolean) =>
 
 const PROBLEM_COPY: Record<AnalyticsSetupProblem, string> = {
   [AnalyticsSetupProblem.HostRejected]:
-    "OpenSEO can't reach that address. Use your instance's public https address.",
+    "Ranksmith can't reach that address. Use your instance's public https address.",
   [AnalyticsSetupProblem.SelfHostedUnavailable]:
-    "This OpenSEO install can connect PostHog Cloud only.",
+    "This Ranksmith install can connect PostHog Cloud only.",
   [AnalyticsSetupProblem.KeyRejected]:
     "PostHog rejected this key. Check that it can read projects and run queries.",
   [AnalyticsSetupProblem.PlanRequired]:

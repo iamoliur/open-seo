@@ -41,9 +41,9 @@ const credentialsSchema = (keyOnGateway: boolean) =>
 
 const PROBLEM_COPY: Record<AnalyticsSetupProblem, string> = {
   [AnalyticsSetupProblem.HostRejected]:
-    "OpenSEO can't reach that address. Use your instance's public https address.",
+    "Ranksmith can't reach that address. Use your instance's public https address.",
   [AnalyticsSetupProblem.SelfHostedUnavailable]:
-    "This OpenSEO install can connect Umami Cloud only.",
+    "This Ranksmith install can connect Umami Cloud only.",
   [AnalyticsSetupProblem.KeyRejected]:
     "Umami rejected this key. Self-hosted Umami needs version 3.4 or later for API keys.",
   [AnalyticsSetupProblem.PlanRequired]:

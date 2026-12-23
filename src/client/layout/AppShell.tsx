@@ -199,7 +199,10 @@ function MobileTopBar({ ready }: { ready: boolean }) {
         <SidebarSimpleIcon aria-hidden />
       </button>
       <Link to="/" className="ml-1 font-semibold text-foreground">
-        OpenSEO
+        Ranksmith
+        <span className="ml-1.5 text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+          by Unify
+        </span>
       </Link>
       {ready && isMobile && (
         <div className="ml-auto">

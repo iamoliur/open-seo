@@ -78,7 +78,7 @@ function AiPage() {
           Settings
         </Link>
       }
-      description="The most powerful way to use OpenSEO is through the AI agent you already use. Set it up once, then ask it anything."
+      description="The most powerful way to use Ranksmith is through the AI agent you already use. Set it up once, then ask it anything."
       nav={
         <NavSeg label="Agent setup sections">
           <Link
@@ -138,7 +138,7 @@ function AgentSetup() {
     <>
       <Section
         title="Connect your agent"
-        description="Paste the setup prompt into your agent to connect OpenSEO and install its SEO skills. It will guide you through any manual steps."
+        description="Paste the setup prompt into your agent to connect Ranksmith and install its SEO skills. It will guide you through any manual steps."
         footer={<CoachTip />}
       >
         <div className="o-ws-agent-setup">
@@ -167,7 +167,7 @@ function AgentSetup() {
 
       <Section
         title="Update your skills"
-        description="Already connected? Paste the update prompt into your agent to get the latest OpenSEO skills while preserving your connection settings and personal edits."
+        description="Already connected? Paste the update prompt into your agent to get the latest Ranksmith skills while preserving your connection settings and personal edits."
       >
         <div className="o-ws-agent-actions o-ws-agent-update">
           <CopyButton
@@ -267,7 +267,7 @@ const EVERY_APP_SKILLS_COMMAND = "npx skills add every-app/open-seo";
 
 /**
  * Behind Every App the agent connects to the gateway's MCP address, which
- * covers every app on it; OpenSEO serves no MCP of its own here. The skills
+ * covers every app on it; Ranksmith serves no MCP of its own here. The skills
  * install on their own.
  */
 function EveryAppAgentSetup() {
@@ -276,7 +276,7 @@ function EveryAppAgentSetup() {
     <>
       <Section
         title="Connect your agent to Every App"
-        description="Every App has one address for your agent, and it covers OpenSEO and your other apps. Connect it once."
+        description="Every App has one address for your agent, and it covers Ranksmith and your other apps. Connect it once."
       >
         {gatewayUrl ? (
           <Row label="MCP server URL">
@@ -296,7 +296,7 @@ function EveryAppAgentSetup() {
 
       <Section
         title="Install the SEO skills"
-        description="Run this in a terminal to add OpenSEO's skills to your agent. They use OpenSEO through your Every App connection."
+        description="Run this in a terminal to add Ranksmith's skills to your agent. They use Ranksmith through your Every App connection."
         footer={<CoachTip />}
       >
         <Row label="Command">

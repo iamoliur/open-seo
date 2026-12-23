@@ -152,7 +152,7 @@ export function ApiKeyConnectionCard({
         ) : (
           <SetupWarning title="BETTER_AUTH_SECRET not set.">
             Set BETTER_AUTH_SECRET to a random string of at least 32 characters
-            on this OpenSEO deployment. It encrypts saved {name} API keys.
+            on this Ranksmith deployment. It encrypts saved {name} API keys.
           </SetupWarning>
         )
       ) : !canManage ? (
@@ -233,7 +233,7 @@ export function ApiKeyConnectionCard({
         ) : null
       }
     >
-      OpenSEO stops reading {name} for this project.
+      Ranksmith stops reading {name} for this project.
     </ConfirmAction>
   ) : null;
 
