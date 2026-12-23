@@ -66,6 +66,7 @@ import { Route as AppPProjectIdRankTrackingRouteImport } from './routes/_app/p/$
 import { Route as AppPProjectIdSavedRouteImport } from './routes/_app/p/$projectId/saved'
 import { Route as AppPProjectIdSearchPerformanceRouteImport } from './routes/_app/p/$projectId/search-performance'
 import { Route as AppPProjectIdSettingsRouteImport } from './routes/_app/p/$projectId/settings'
+import { Route as AppPProjectIdToolkitRouteImport } from './routes/_app/p/$projectId/toolkit'
 import { Route as AppPProjectIdWrappedRouteImport } from './routes/_app/p/$projectId/wrapped'
 import { Route as ApiGa4OauthCallbackRouteImport } from './routes/api/ga4/oauth/callback'
 import { Route as ApiGscOauthCallbackRouteImport } from './routes/api/gsc/oauth/callback'
@@ -378,6 +379,11 @@ const AppPProjectIdSettingsRoute = AppPProjectIdSettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => AppPProjectIdRouteRoute,
 } as any)
+const AppPProjectIdToolkitRoute = AppPProjectIdToolkitRouteImport.update({
+  id: '/toolkit',
+  path: '/toolkit',
+  getParentRoute: () => AppPProjectIdRouteRoute,
+} as any)
 const AppPProjectIdWrappedRoute = AppPProjectIdWrappedRouteImport.update({
   id: '/wrapped',
   path: '/wrapped',
@@ -548,6 +554,7 @@ export interface FileRoutesByFullPath {
   '/p/$projectId/saved': typeof AppPProjectIdSavedRoute
   '/p/$projectId/search-performance': typeof AppPProjectIdSearchPerformanceRoute
   '/p/$projectId/settings': typeof AppPProjectIdSettingsRouteWithChildren
+  '/p/$projectId/toolkit': typeof AppPProjectIdToolkitRoute
   '/p/$projectId/wrapped': typeof AppPProjectIdWrappedRoute
   '/api/ga4/oauth/callback': typeof ApiGa4OauthCallbackRoute
   '/api/gsc/oauth/callback': typeof ApiGscOauthCallbackRoute
@@ -618,6 +625,7 @@ export interface FileRoutesByTo {
   '/p/$projectId/prompt-explorer': typeof AppPProjectIdPromptExplorerRoute
   '/p/$projectId/saved': typeof AppPProjectIdSavedRoute
   '/p/$projectId/search-performance': typeof AppPProjectIdSearchPerformanceRoute
+  '/p/$projectId/toolkit': typeof AppPProjectIdToolkitRoute
   '/p/$projectId/wrapped': typeof AppPProjectIdWrappedRoute
   '/api/ga4/oauth/callback': typeof ApiGa4OauthCallbackRoute
   '/api/gsc/oauth/callback': typeof ApiGscOauthCallbackRoute
@@ -698,6 +706,7 @@ export interface FileRoutesById {
   '/_app/p/$projectId/saved': typeof AppPProjectIdSavedRoute
   '/_app/p/$projectId/search-performance': typeof AppPProjectIdSearchPerformanceRoute
   '/_app/p/$projectId/settings': typeof AppPProjectIdSettingsRouteWithChildren
+  '/_app/p/$projectId/toolkit': typeof AppPProjectIdToolkitRoute
   '/_app/p/$projectId/wrapped': typeof AppPProjectIdWrappedRoute
   '/api/ga4/oauth/callback': typeof ApiGa4OauthCallbackRoute
   '/api/gsc/oauth/callback': typeof ApiGscOauthCallbackRoute
@@ -776,6 +785,7 @@ export interface FileRouteTypes {
     | '/p/$projectId/saved'
     | '/p/$projectId/search-performance'
     | '/p/$projectId/settings'
+    | '/p/$projectId/toolkit'
     | '/p/$projectId/wrapped'
     | '/api/ga4/oauth/callback'
     | '/api/gsc/oauth/callback'
@@ -846,6 +856,7 @@ export interface FileRouteTypes {
     | '/p/$projectId/prompt-explorer'
     | '/p/$projectId/saved'
     | '/p/$projectId/search-performance'
+    | '/p/$projectId/toolkit'
     | '/p/$projectId/wrapped'
     | '/api/ga4/oauth/callback'
     | '/api/gsc/oauth/callback'
@@ -925,6 +936,7 @@ export interface FileRouteTypes {
     | '/_app/p/$projectId/saved'
     | '/_app/p/$projectId/search-performance'
     | '/_app/p/$projectId/settings'
+    | '/_app/p/$projectId/toolkit'
     | '/_app/p/$projectId/wrapped'
     | '/api/ga4/oauth/callback'
     | '/api/gsc/oauth/callback'
@@ -1381,6 +1393,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppPProjectIdSettingsRouteImport
       parentRoute: typeof AppPProjectIdRouteRoute
     }
+    '/_app/p/$projectId/toolkit': {
+      id: '/_app/p/$projectId/toolkit'
+      path: '/toolkit'
+      fullPath: '/p/$projectId/toolkit'
+      preLoaderRoute: typeof AppPProjectIdToolkitRouteImport
+      parentRoute: typeof AppPProjectIdRouteRoute
+    }
     '/_app/p/$projectId/wrapped': {
       id: '/_app/p/$projectId/wrapped'
       path: '/wrapped'
@@ -1621,6 +1640,7 @@ interface AppPProjectIdRouteRouteChildren {
   AppPProjectIdSavedRoute: typeof AppPProjectIdSavedRoute
   AppPProjectIdSearchPerformanceRoute: typeof AppPProjectIdSearchPerformanceRoute
   AppPProjectIdSettingsRoute: typeof AppPProjectIdSettingsRouteWithChildren
+  AppPProjectIdToolkitRoute: typeof AppPProjectIdToolkitRoute
   AppPProjectIdWrappedRoute: typeof AppPProjectIdWrappedRoute
   AppPProjectIdIndexRoute: typeof AppPProjectIdIndexRoute
   AppPProjectIdReportsReportIdRoute: typeof AppPProjectIdReportsReportIdRoute
@@ -1643,6 +1663,7 @@ const AppPProjectIdRouteRouteChildren: AppPProjectIdRouteRouteChildren = {
   AppPProjectIdSavedRoute: AppPProjectIdSavedRoute,
   AppPProjectIdSearchPerformanceRoute: AppPProjectIdSearchPerformanceRoute,
   AppPProjectIdSettingsRoute: AppPProjectIdSettingsRouteWithChildren,
+  AppPProjectIdToolkitRoute: AppPProjectIdToolkitRoute,
   AppPProjectIdWrappedRoute: AppPProjectIdWrappedRoute,
   AppPProjectIdIndexRoute: AppPProjectIdIndexRoute,
   AppPProjectIdReportsReportIdRoute: AppPProjectIdReportsReportIdRoute,

@@ -10,6 +10,7 @@ import {
   LinkIcon,
   MagnifyingGlassIcon,
   TrendUpIcon,
+  ToolboxIcon,
 } from "@phosphor-icons/react";
 import { linkOptions } from "@tanstack/react-router";
 import { GoogleGlyphMuted } from "@/client/features/gsc/GoogleGlyph";
@@ -160,6 +161,12 @@ export function getProjectNavGroups(
           to: "/p/$projectId/backlinks",
           params,
           icon: LinkIcon,
+        },
+        {
+          label: "SEO Toolkit",
+          to: "/p/$projectId/toolkit",
+          params,
+          icon: ToolboxIcon,
         },
       ]),
     },
