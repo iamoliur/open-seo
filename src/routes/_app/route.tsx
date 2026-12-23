@@ -28,7 +28,7 @@ function AppRouteLayout() {
   const authGate = useHostedAuthRouteGuard();
   const isOnboarded = useOnboardingRedirect();
   const { projectId } = useParams({ strict: false });
-  // "/" shows the dashboard's skeleton while it picks the project to open, so
+  // "/app" shows the dashboard's skeleton while it picks the project to open, so
   // it gets a project page's banner too: otherwise the banner lands with the
   // redirect and pushes the page down.
   const { pathname } = useLocation();
