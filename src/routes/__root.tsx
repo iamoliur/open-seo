@@ -48,6 +48,21 @@ export const Route = createRootRoute({
         title: "Ranksmith",
       },
       {
+        name: "description",
+        content:
+          "Ranksmith by Unify: keyword research, rank tracking, site audits and AI visibility in one SEO platform.",
+      },
+      { name: "theme-color", content: "#0a0f0d" },
+      { property: "og:site_name", content: "Ranksmith" },
+      { property: "og:title", content: "Ranksmith by Unify" },
+      {
+        property: "og:description",
+        content:
+          "Keyword research, rank tracking, site audits and AI visibility in one SEO platform.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+      {
         charSet: "utf-8",
       },
       {

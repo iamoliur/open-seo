@@ -37,8 +37,8 @@ function SeoApiStatusBanners({
             </>
           ) : (
             <>
-              Setup needed: add your DataForSEO API key to use Ranksmith features.
-              See the quick steps on the {helpLink}.
+              Setup needed: add your DataForSEO API key to use Ranksmith
+              features. See the quick steps on the {helpLink}.
             </>
           )}
         </AppBanner>

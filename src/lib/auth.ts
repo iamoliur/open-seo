@@ -410,9 +410,8 @@ function createAuth() {
               // Registration stays closed in password mode: a Google sign-in
               // may create the first admin or an invited address, nobody else.
               if (standalone && ctx?.path?.startsWith("/callback/")) {
-                const { isStandaloneSignUpOpen } = await import(
-                  "@/server/standalone/sign-up"
-                );
+                const { isStandaloneSignUpOpen } =
+                  await import("@/server/standalone/sign-up");
                 if (!(await isStandaloneSignUpOpen(user.email))) {
                   throw new APIError("FORBIDDEN", {
                     message:
@@ -580,7 +579,10 @@ function getSocialProviders() {
     // sets both GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET. Without them it
     // stays email/password only. New Google accounts still pass the same
     // closed-registration gate as email sign-ups (see databaseHooks below).
-    if (getAuthMode(env.AUTH_MODE) === "password" && isGoogleSignInConfigured()) {
+    if (
+      getAuthMode(env.AUTH_MODE) === "password" &&
+      isGoogleSignInConfigured()
+    ) {
       return { google: getGoogleSocialProviderConfig() };
     }
     return {};

@@ -122,8 +122,9 @@ export function GscReEngagementModal({
               Connect Google Search Console
             </DialogTitle>
             <DialogDescription className="o-dialog-body">
-              Bring your real clicks, impressions, and rankings into Ranksmith and
-              query them from Claude or Codex over MCP. It never uses credits.
+              Bring your real clicks, impressions, and rankings into Ranksmith
+              and query them from Claude or Codex over MCP. It never uses
+              credits.
             </DialogDescription>
           </div>
         </div>
