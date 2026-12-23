@@ -9,15 +9,19 @@ import * as Cloudflare from "alchemy/Cloudflare";
 import * as Config from "effect/Config";
 import * as Effect from "effect/Effect";
 
-const WORKER_PREFIX = "open-seo";
+const WORKER_PREFIX = "ranksmith";
 
 // The one stage that adopts openseo.so's live hosted resources (unsuffixed
 // names, app.openseo.so domain, Postgres). Deliberately not "prod" so a
 // self-hoster's stage name can't collide with the adoption path.
 export const HOSTED_PROD_STAGE = "hosted-prod";
 
+// Ranksmith: the self-host stage gets the bare brand name so the public URL is
+// ranksmith.<account>.workers.dev. Other stages keep a suffix.
 export const workerName = (stage: string) =>
-  stage === HOSTED_PROD_STAGE ? WORKER_PREFIX : `${WORKER_PREFIX}-${stage}`;
+  stage === HOSTED_PROD_STAGE || stage === "selfhost"
+    ? WORKER_PREFIX
+    : `${WORKER_PREFIX}-${stage}`;
 
 // Matches every preview worker hostname; production's unsuffixed worker does
 // not match (Access allows one wildcard per dot-label).
