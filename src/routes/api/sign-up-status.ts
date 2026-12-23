@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { env } from "cloudflare:workers";
 import { getAuthMode } from "@/lib/auth-mode";
+import { isGoogleSignInConfigured } from "@/lib/auth";
 import { isChatGptSignInOffered } from "@/server/auth/chatgpt-sign-in";
 
 // Unauthenticated: tells the sign-in and sign-up pages whether this standalone
@@ -14,7 +15,11 @@ async function handleSignUpStatusRequest(): Promise<Response> {
     firstAccount = await isFirstAccountOpen();
   }
   return Response.json(
-    { firstAccount, chatGptSignIn: await isChatGptSignInOffered(env) },
+    {
+      firstAccount,
+      chatGptSignIn: await isChatGptSignInOffered(env),
+      googleSignIn: isGoogleSignInConfigured(),
+    },
     { headers: { "cache-control": "no-store" } },
   );
 }

@@ -407,6 +407,19 @@ function createAuth() {
           // has no shared credit pool to protect, so it's left untouched.
           before: async (user, ctx) => {
             if (!isHostedAuthMode(env.AUTH_MODE)) {
+              // Registration stays closed in password mode: a Google sign-in
+              // may create the first admin or an invited address, nobody else.
+              if (standalone && ctx?.path?.startsWith("/callback/")) {
+                const { isStandaloneSignUpOpen } = await import(
+                  "@/server/standalone/sign-up"
+                );
+                if (!(await isStandaloneSignUpOpen(user.email))) {
+                  throw new APIError("FORBIDDEN", {
+                    message:
+                      "Registration is closed. Ask an administrator for an invitation.",
+                  });
+                }
+              }
               return { data: user };
             }
             if (isGuestEmail(user.email)) throw new APIError("FORBIDDEN");
@@ -563,12 +576,25 @@ function getSocialProviders() {
   // social-login config here, otherwise getAuth() construction would be coupled
   // to Google creds rather than just BETTER_AUTH_SECRET.
   if (!isHostedAuthMode(env.AUTH_MODE)) {
+    // Ranksmith: password mode offers "Continue with Google" when the operator
+    // sets both GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET. Without them it
+    // stays email/password only. New Google accounts still pass the same
+    // closed-registration gate as email sign-ups (see databaseHooks below).
+    if (getAuthMode(env.AUTH_MODE) === "password" && isGoogleSignInConfigured()) {
+      return { google: getGoogleSocialProviderConfig() };
+    }
     return {};
   }
 
   return {
     google: getGoogleSocialProviderConfig(),
   };
+}
+
+export function isGoogleSignInConfigured() {
+  return Boolean(
+    env.GOOGLE_CLIENT_ID?.trim() && env.GOOGLE_CLIENT_SECRET?.trim(),
+  );
 }
 
 function getGoogleSocialProviderConfig() {

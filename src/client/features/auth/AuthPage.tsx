@@ -41,12 +41,18 @@ export function useAuthPageState(redirect: string | undefined) {
   const chatGptConfigured = isHostedMode && Boolean(CHATGPT_CLIENT_ID);
   const signUpStatus = useQuery({
     ...signUpStatusQueryOptions(),
-    enabled: chatGptConfigured,
+    enabled: chatGptConfigured || isBetterAuthMode,
   });
   const chatGptEnabled =
     chatGptConfigured && signUpStatus.data?.chatGptSignIn === true;
 
+  // Hosted always offers Google; password mode only when the server has the
+  // Google client configured.
+  const googleEnabled =
+    isHostedMode || signUpStatus.data?.googleSignIn === true;
+
   return {
+    googleEnabled,
     chatGptEnabled,
     redirectTo,
     oauthQuery,
