@@ -36,7 +36,7 @@ function AppRouteLayout() {
   // /p/... while the params are still empty, and the banner must not blink.
   const showPlanBanner =
     Boolean(projectId) ||
-    pathname === "/" ||
+    pathname === "/app" ||
     pathname === "/agent" ||
     pathname.startsWith("/p/");
   // The page and banners render while the session check runs, so a page shows

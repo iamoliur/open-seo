@@ -1,0 +1,253 @@
+/* Forge: Ranksmith's own finish, layered over the Optic structure.
+
+   Optic supplies the layout, spacing and component anatomy. Forge replaces
+   what makes a product look like itself: warm paper and graphite instead of
+   cool grey, one ember accent instead of blue, a display face for titles,
+   and tighter, flatter surfaces. Everything is a token override or a scoped
+   rule, so removing this file restores the base theme. */
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 500 800;
+  font-display: swap;
+  src: url("/fonts/bricolage-grotesque-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/geist-mono-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
+:root,
+:root[data-finish="optic"] {
+  --o-display:
+    "Bricolage Grotesque", "Geist", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --o-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+:root[data-finish="optic"] {
+  --o-font:
+    "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    "Helvetica Neue", Arial, sans-serif;
+
+  /* Tighter, more tool-like corners than the base theme. */
+  --o-r-panel: 10px;
+  --o-r-ctl: 7px;
+  --o-r-sm: 5px;
+  --o-r-xs: 3px;
+
+  /* Paper (light) and graphite (dark), both warm. */
+  --o-ground: light-dark(#e6dfd1, #0d0c0a);
+  --o-canvas: light-dark(#f6f2e9, #151310);
+  --o-canvas-edge: light-dark(
+    rgba(60, 40, 16, 0.14),
+    rgba(255, 236, 210, 0.07)
+  );
+  --o-slab: light-dark(#fffdf8, #1e1b17);
+  --o-slab-edge: light-dark(rgba(60, 40, 16, 0.13), rgba(255, 236, 210, 0.09));
+  --o-slab-lip: light-dark(transparent, rgba(255, 236, 210, 0.04));
+  --o-slab-shade: light-dark(transparent, rgba(0, 0, 0, 0.32));
+  --o-slab-solid: light-dark(#f7f3ea, #1e1b17);
+  --o-raised: light-dark(rgba(255, 253, 248, 0.8), rgba(255, 236, 210, 0.06));
+  --o-raised-hover: light-dark(#fffdf8, rgba(255, 236, 210, 0.09));
+  --o-switcher-face: light-dark(
+    rgba(255, 253, 248, 0.6),
+    rgba(255, 236, 210, 0.07)
+  );
+  --o-switcher-hover: light-dark(
+    rgba(255, 253, 248, 0.85),
+    rgba(255, 236, 210, 0.11)
+  );
+  --o-bar-face: light-dark(rgba(255, 253, 248, 0.7), rgba(44, 40, 34, 0.85));
+  --o-float-face: light-dark(rgba(255, 252, 245, 0.92), rgba(44, 40, 34, 0.94));
+  --o-menu-face: light-dark(rgba(248, 243, 232, 0.78), rgba(44, 40, 34, 0.86));
+  --o-menu-shade: light-dark(rgba(60, 40, 16, 0.3), rgba(0, 0, 0, 0.6));
+  --o-lz-face: light-dark(rgba(255, 253, 248, 0.8), rgba(255, 236, 210, 0.09));
+  --o-well: light-dark(rgba(60, 40, 16, 0.06), rgba(0, 0, 0, 0.26));
+  --o-well-shade: light-dark(rgba(60, 40, 16, 0.12), rgba(0, 0, 0, 0.45));
+  --o-scrim: light-dark(rgba(230, 223, 209, 0.55), rgba(6, 5, 3, 0.6));
+  --o-edge-lo: light-dark(rgba(60, 40, 16, 0.1), rgba(0, 0, 0, 0.4));
+  --o-fresnel: light-dark(rgba(120, 80, 30, 0.1), rgba(255, 190, 120, 0.07));
+  --o-sheen: light-dark(rgba(255, 252, 245, 0.55), rgba(255, 220, 180, 0.05));
+  --o-outline: light-dark(rgba(60, 40, 16, 0.14), rgba(0, 0, 0, 0.5));
+  --o-caustic: light-dark(rgba(255, 252, 245, 0.95), rgba(255, 170, 100, 0.14));
+  --o-shade-1: light-dark(rgba(60, 40, 16, 0.14), rgba(0, 0, 0, 0.55));
+  --o-shade-2: light-dark(rgba(60, 40, 16, 0.08), rgba(0, 0, 0, 0.35));
+
+  --o-line: light-dark(rgba(60, 40, 16, 0.09), rgba(255, 236, 210, 0.07));
+  --o-line-2: light-dark(rgba(60, 40, 16, 0.15), rgba(255, 236, 210, 0.12));
+  --o-ctl-edge: light-dark(rgba(60, 40, 16, 0.17), rgba(255, 236, 210, 0.11));
+  --o-box-edge: light-dark(rgba(60, 40, 16, 0.32), rgba(255, 236, 210, 0.3));
+  --o-ink: light-dark(#1b1712, #f3ede3);
+  --o-ink-2: light-dark(#4a4237, #bdb4a6);
+  --o-ink-3: light-dark(#6a6154, #908778);
+  --o-ink-4: light-dark(#a79e8f, #625b50);
+  --o-hover: light-dark(rgba(60, 40, 16, 0.05), rgba(255, 236, 210, 0.05));
+  --o-fill: light-dark(rgba(60, 40, 16, 0.055), rgba(255, 236, 210, 0.06));
+  --o-nav-on: light-dark(rgba(60, 40, 16, 0.08), rgba(255, 236, 210, 0.08));
+  --o-ghost: light-dark(rgba(60, 40, 16, 0.12), rgba(255, 236, 210, 0.09));
+  --o-track: light-dark(rgba(60, 40, 16, 0.1), rgba(255, 236, 210, 0.11));
+  --o-field: light-dark(rgba(255, 253, 248, 0.8), rgba(0, 0, 0, 0.2));
+
+  /* One accent: ember. */
+  --o-accent: light-dark(#d2460c, #ff7a2e);
+  --o-acc-hi: light-dark(#e2581c, #ff8d49);
+  --o-acc-lo: light-dark(#b93a07, #f06a1d);
+  --o-acc-edge: light-dark(rgba(110, 30, 0, 0.4), rgba(255, 200, 150, 0.3));
+  --o-acc-shadow: light-dark(rgba(210, 70, 12, 0.3), rgba(255, 110, 30, 0.35));
+  --o-on-accent: light-dark(#ffffff, #1f0e03);
+  --o-accent-text: light-dark(#b23907, #ff9a5a);
+  --o-accent-line: light-dark(#d2460c, #ff8a45);
+  --o-accent-tint: light-dark(rgba(210, 70, 12, 0.1), rgba(255, 122, 46, 0.15));
+  --o-sel: light-dark(rgba(210, 70, 12, 0.09), rgba(255, 122, 46, 0.12));
+  --o-sel-hover: light-dark(rgba(210, 70, 12, 0.12), rgba(255, 122, 46, 0.16));
+  --o-sel-rim-top: light-dark(
+    rgba(255, 252, 245, 0.95),
+    rgba(255, 200, 150, 0.2)
+  );
+  --o-sel-rim-bot: light-dark(
+    rgba(210, 70, 12, 0.16),
+    rgba(255, 200, 150, 0.1)
+  );
+  --o-sel-end: light-dark(rgba(255, 252, 245, 0.7), rgba(255, 210, 170, 0.09));
+  --o-sel-sheen: light-dark(
+    rgba(255, 252, 245, 0.55),
+    rgba(255, 210, 170, 0.05)
+  );
+  --o-sel-spec: light-dark(#ffffff, rgba(255, 226, 200, 0.6));
+  --o-sel-glint: light-dark(#ffffff, rgba(255, 180, 120, 0.4));
+  --o-sel-back: light-dark(
+    rgba(255, 252, 245, 0.75),
+    rgba(255, 210, 170, 0.07)
+  );
+  --o-checked: light-dark(rgba(210, 70, 12, 0.05), rgba(255, 122, 46, 0.07));
+  --o-focus: light-dark(#d2460c, #ff9a5a);
+
+  /* Info stays a cool blue so it never reads as the brand colour. */
+  --o-info: light-dark(#2457b8, #7fa8f0);
+  --o-info-tint: light-dark(rgba(36, 87, 184, 0.09), rgba(127, 168, 240, 0.14));
+
+  /* Data rests in ember too: one hue for "your numbers". */
+  --o-bar: light-dark(#e0561a, #ff8a45);
+  --o-bar-on: light-dark(#d2460c, #ff7a2e);
+  --o-bar-glow: light-dark(rgba(210, 70, 12, 0.4), rgba(255, 122, 46, 0.5));
+  --o-bar-dim: light-dark(#e8a98a, #6e4429);
+  --o-bar-out: light-dark(rgba(60, 40, 16, 0.12), rgba(255, 236, 210, 0.1));
+
+  /* shadcn bridge for the few shared components that read it. */
+  --primary: var(--o-accent);
+  --primary-foreground: var(--o-on-accent);
+  --sidebar-primary: var(--o-accent);
+}
+
+/* ═══════════════ Base ═══════════════ */
+:root[data-finish="optic"] body,
+:root[data-finish="optic"] [data-slot="sidebar-wrapper"],
+.o-page {
+  font-family: var(--o-font);
+  font-feature-settings: "ss01", "cv11";
+}
+
+/* ═══════════════ Type ═══════════════ */
+/* Titles in the display face: it is what a Ranksmith page looks like at a
+   glance, and the one place the product is allowed a voice. */
+.o-page-head h1,
+.o-head h1,
+.o-trail h1 {
+  font-family: var(--o-display);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+.o-page-head h1 {
+  font-size: 30px;
+  line-height: 34px;
+}
+.o-panel-title {
+  letter-spacing: -0.015em;
+}
+:root[data-finish="optic"] [data-slot="sidebar-group-label"] {
+  font-family: var(--o-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--o-ink-3);
+}
+.o-tnum {
+  font-feature-settings: "tnum", "ss01";
+}
+
+/* ═══════════════ Surfaces ═══════════════ */
+/* Panels: a hairline and nothing else. Depth comes from the step in tone. */
+.o-panel,
+.o-panel.o-cast {
+  box-shadow:
+    inset 0 0 0 1px var(--o-slab-edge),
+    0 1px 0 var(--o-slab-shade);
+}
+
+/* ═══════════════ Buttons ═══════════════ */
+/* The primary button is a flat slug of ember with a pressed lower edge, not
+   a lit glass lozenge. */
+.o-btn-primary {
+  color: var(--o-on-accent);
+  background: var(--o-accent);
+  box-shadow:
+    inset 0 -2px 0 rgba(0, 0, 0, 0.2),
+    0 0 0 1px light-dark(rgba(110, 30, 0, 0.35), rgba(255, 150, 80, 0.4));
+  text-shadow: none;
+  font-weight: 600;
+}
+.o-btn-primary:hover:not(:disabled) {
+  background: var(--o-acc-hi);
+  filter: none;
+}
+.o-btn-primary:active:not(:disabled) {
+  box-shadow:
+    inset 0 1px 0 rgba(0, 0, 0, 0.2),
+    0 0 0 1px light-dark(rgba(110, 30, 0, 0.35), rgba(255, 150, 80, 0.4));
+}
+.o-btn-secondary {
+  box-shadow: inset 0 0 0 1px var(--o-ctl-edge);
+}
+
+/* ═══════════════ Sidebar ═══════════════ */
+:root[data-finish="optic"] [data-slot="sidebar-menu-button"] {
+  position: relative;
+}
+:root[data-finish="optic"] [data-slot="sidebar-menu-button"][data-active] {
+  background: var(--o-nav-on);
+}
+/* The current page carries an ember tick on its edge, like a heat mark. */
+:root[data-finish="optic"]
+  [data-slot="sidebar-menu-button"][data-active]::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--o-accent);
+}
+.o-brand.o-brand-sm {
+  --o-brand-h: 18px;
+  gap: 9px;
+}
+:root[data-finish="optic"] .o-brand span.block {
+  font-family: var(--o-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+}

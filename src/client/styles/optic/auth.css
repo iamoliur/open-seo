@@ -36,7 +36,7 @@
   justify-content: center;
 }
 .o-brand .o-wordmark {
-  height: var(--o-brand-h, 24px);
+  font-size: var(--o-brand-h, 24px);
 }
 /* The sidebar's lockup: left-aligned and smaller. */
 .o-brand.o-brand-sm {

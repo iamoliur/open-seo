@@ -2,8 +2,10 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "./optic.css";
+@import "./forge.css";
 @import "./optic/dashboard.css";
 @import "./optic/toolkit.css";
+@import "./optic/landing.css";
 @import "./optic/saved-keywords.css";
 @import "./optic/notice.css";
 @import "./optic/rank-tracking.css";
@@ -91,7 +93,7 @@
   --card-foreground: oklch(20% 0 0);
   --popover: oklch(100% 0 0);
   --popover-foreground: oklch(20% 0 0);
-  --primary: oklch(50% 0.12 262);
+  --primary: oklch(57% 0.19 40);
   --primary-foreground: oklch(100% 0 0);
   --secondary: oklch(97% 0 0);
   --secondary-foreground: oklch(20% 0 0);
@@ -108,7 +110,7 @@
   --info-foreground: oklch(100% 0 0);
   --border: oklch(92% 0 0);
   --input: oklch(82% 0 0);
-  --ring: oklch(50% 0.12 262);
+  --ring: oklch(57% 0.19 40);
   --chart-1: oklch(57.5% 0.163 255.5);
   --chart-2: oklch(67.1% 0.175 40.6);
   --chart-3: oklch(66.9% 0.141 162.1);
@@ -116,12 +118,12 @@
   --chart-5: oklch(71.6% 0.141 357.4);
   --sidebar: oklch(91% 0 0);
   --sidebar-foreground: oklch(20% 0 0);
-  --sidebar-primary: oklch(50% 0.12 262);
+  --sidebar-primary: oklch(57% 0.19 40);
   --sidebar-primary-foreground: oklch(100% 0 0);
   --sidebar-accent: oklch(20% 0 0 / 8%);
   --sidebar-accent-foreground: oklch(20% 0 0);
   --sidebar-border: oklch(86% 0 0);
-  --sidebar-ring: oklch(50% 0.12 262);
+  --sidebar-ring: oklch(57% 0.19 40);
 }
 
 [data-theme="openseo-dark"] {
@@ -132,7 +134,7 @@
   --card-foreground: oklch(92% 0 0);
   --popover: oklch(25% 0 0);
   --popover-foreground: oklch(92% 0 0);
-  --primary: oklch(66% 0.12 262);
+  --primary: oklch(72% 0.19 52);
   --primary-foreground: oklch(100% 0 0);
   --secondary: oklch(28% 0 0);
   --secondary-foreground: oklch(92% 0 0);
@@ -149,7 +151,7 @@
   --info-foreground: oklch(100% 0 0);
   --border: oklch(30% 0 0);
   --input: oklch(40% 0 0);
-  --ring: oklch(66% 0.12 262);
+  --ring: oklch(72% 0.19 52);
   --chart-1: oklch(62.2% 0.161 255.1);
   --chart-2: oklch(62.2% 0.173 40.1);
   --chart-3: oklch(62.1% 0.128 163.1);
@@ -157,12 +159,12 @@
   --chart-5: oklch(62.2% 0.171 0.8);
   --sidebar: oklch(24% 0 0);
   --sidebar-foreground: oklch(92% 0 0);
-  --sidebar-primary: oklch(66% 0.12 262);
+  --sidebar-primary: oklch(72% 0.19 52);
   --sidebar-primary-foreground: oklch(100% 0 0);
   --sidebar-accent: oklch(100% 0 0 / 8%);
   --sidebar-accent-foreground: oklch(92% 0 0);
   --sidebar-border: oklch(31% 0 0);
-  --sidebar-ring: oklch(66% 0.12 262);
+  --sidebar-ring: oklch(72% 0.19 52);
 }
 
 :root {
@@ -302,25 +304,23 @@ html[data-theme="openseo-dark"] {
   --trend-tooltip-shadow: oklch(0% 0 0 / 0.35);
 }
 
-/* OpenSEO wordmark: both shades sit in the DOM and switch purely on
-   data-theme (set in <head> before paint), so toggling themes never flashes. */
+/* Ranksmith wordmark: the mark and live text in the display face. Both follow
+   currentColor, so a theme switch needs no second asset. */
 .o-wordmark {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42em;
   flex-shrink: 0;
-  aspect-ratio: 888 / 166;
-  line-height: 0;
+  font-family: var(--o-display, inherit);
+  font-weight: 700;
+  font-size: 1em;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--o-ink, currentColor);
+  white-space: nowrap;
 }
-.o-wordmark > img {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.o-wordmark > .o-wordmark-dark {
-  display: none;
-}
-html[data-theme="openseo-dark"] .o-wordmark > .o-wordmark-light {
-  display: none;
-}
-html[data-theme="openseo-dark"] .o-wordmark > .o-wordmark-dark {
-  display: block;
+.o-wordmark .o-mark {
+  width: 1.05em;
+  height: 1.05em;
+  flex: none;
 }
